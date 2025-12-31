@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Golden Swan Thai Massage</title>
+  <meta name="description" content="Luxury Thai massage experience. Book online with instant confirmation." />
+
+  <!-- Luxury fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#fbfbf7;              /* warm white */
+      --bg2:#f5f2ea;             /* soft cream */
+      --card:#ffffff;
+      --ink:#111114;             /* near-black */
+      --muted:#5c5c66;
+      --line:rgba(17,17,20,.10);
+
+      --gold:#d4af37;
+      --gold2:#b8892a;
+      --goldSoft:#fff1c6;
+
+      --shadow: 0 18px 60px rgba(17,17,20,.10);
+      --radius: 22px;
+      --max: 1120px;
+    }
+
+    *{ box-sizing:border-box }
+    html{ scroll-behavior:smooth }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(900px 520px at 15% 0%, rgba(212,175,55,.16), transparent 60%),
+        radial-gradient(800px 520px at 92% 10%, rgba(184,137,42,.12), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg2) 60%, var(--bg));
+    }
+
+    a{ color:inherit; text-decoration:none }
+    .wrap{ max-width:var(--max); margin:0 auto; padding: 0 18px; }
+
+    /* ===== Top bar ===== */
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(251,251,247,.72);
+      border-bottom:1px solid var(--line);
+    }
+    .topbar .inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 0;
+      position:relative;
+    }
+
+    /* Center brand */
+    .brand{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      text-align:center;
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .mark{
+      width:34px;height:34px;border-radius:12px;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      box-shadow: 0 12px 26px rgba(184,137,42,.22);
+    }
+    .brandname{
+      font-family:"Playfair Display", serif;
+      font-weight:600;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      font-size: 22px;
+      position:relative;
+      display:inline-block;
+      line-height:1.1;
+    }
+    /* Gold underline shimmer */
+    .brandname .u{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:-10px;
+      height:3px;
+      width:88%;
+      border-radius:999px;
+      opacity:.95;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--gold2), var(--gold), transparent);
+      background-size:200% 100%;
+      animation: shimmer 2.2s ease-in-out infinite;
+    }
+    @keyframes shimmer{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    .nav{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      margin-left:auto;
+    }
+    .nav a{
+      font-size:12px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color: rgba(17,17,20,.72);
+      padding:8px 10px;
+      border-radius:12px;
+      transition: .2s ease;
+    }
+    .nav a:hover{ background: rgba(212,175,55,.10); color:rgba(17,17,20,.95) }
+
+    .mini{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    /* ===== Buttons ===== */
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border:1px solid rgba(184,137,42,.35);
+      background: transparent;
+      color: var(--ink);
+      font-weight:600;
+      letter-spacing:.08em;
+      transition: .25s ease;
+      box-shadow: none;
+    }
+    .btn:hover{ transform: translateY(-1px); box-shadow: 0 14px 34px rgba(184,137,42,.16) }
+    .btn.primary{
+      background: linear-gradient(135deg, var(--gold), var(--goldSoft));
+      border-color: rgba(184,137,42,.35);
+    }
+    .btn.ghost{
+      border-color: rgba(17,17,20,.14);
+      background: rgba(255,255,255,.55);
+    }
+
+    /* ===== Hero ===== */
+    .hero{
+      padding: 72px 0 26px;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 22px;
+      align-items:stretch;
+    }
+    .panel{
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(17,17,20,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .heroMain{
+      padding: 40px;
+      position:relative;
+    }
+    .kicker{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      font-size:12px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color: rgba(17,17,20,.70);
+    }
+    .dot{
+      width:8px;height:8px;border-radius:999px;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+    }
+    h1{
+      font-family:"Playfair Display", serif;
+      font-weight:700;
+      font-size: clamp(38px, 4.8vw, 64px);
+      line-height:1.06;
+      margin: 14px 0 12px;
+      letter-spacing:.02em;
+    }
+    .lead{
+      margin:0;
+      font-size:16px;
+      color: rgba(17,17,20,.70);
+      line-height:1.7;
+      max-width: 56ch;
+    }
+    .chips{ display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+    .chip{
+      font-size:12px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(17,17,20,.10);
+      background: rgba(255,255,255,.55);
+      color: rgba(17,17,20,.76);
+    }
+    .ctaRow{ display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
+
+    .heroSide{
+      padding: 22px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .sideCard{
+      background: rgba(255,255,255,.80);
+      border:1px solid rgba(17,17,20,.08);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .sideCard h3{
+      margin:0 0 8px;
+      font-family:"Playfair Display", serif;
+      font-size:18px;
+      letter-spacing:.02em;
+    }
+    .sideCard p{ margin:0; color: rgba(17,17,20,.68); line-height:1.6; font-size:14px; }
+    .list{
+      margin:12px 0 0;
+      padding:0 0 0 18px;
+      color: rgba(17,17,20,.70);
+      line-height:1.7;
+      font-size:14px;
+    }
+
+    /* ===== Sections ===== */
+    section{ padding: 34px 0; }
+    .sectionHead{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap:16px;
+      margin-bottom: 14px;
+    }
+    .sectionHead h2{
+      margin:0;
+      font-family:"Playfair Display", serif;
+      font-size: 30px;
+      letter-spacing:.02em;
+    }
+    .sectionHead .sub{
+      margin:0;
+      color: rgba(17,17,20,.62);
+      max-width:60ch;
+      line-height:1.7;
+      font-size:14px;
+    }
+
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .card{
+      background: rgba(255,255,255,.78);
+      border:1px solid rgba(17,17,20,.08);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 14px 40px rgba(17,17,20,.07);
+      transition: .25s ease;
+    }
+    .card:hover{ transform: translateY(-3px); box-shadow: 0 20px 55px rgba(184,137,42,.15); border-color: rgba(184,137,42,.22); }
+    .card h3{
+      margin:0 0 8px;
+      font-family:"Playfair Display", serif;
+      font-size: 18px;
+    }
+    .card p{ margin:0; color: rgba(17,17,20,.68); line-height:1.7; font-size:14px; }
+    .meta{
+      margin-top:12px;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      color: rgba(17,17,20,.55);
+      font-size:12px;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+    }
+
+    /* Booking block */
+    .bookBlock{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items:stretch;
+    }
+    .bookLeft{ padding: 22px; }
+    .bookRight{ padding: 22px; display:flex; flex-direction:column; justify-content:center; gap:14px; }
+    .note{
+      border:1px dashed rgba(184,137,42,.35);
+      background: rgba(255,241,198,.35);
+      border-radius: 18px;
+      padding: 16px;
+      color: rgba(17,17,20,.72);
+      font-size:14px;
+      line-height:1.7;
+    }
+
+    /* Map */
+    .mapWrap{
+      margin-top: 14px;
+      border-radius: 18px;
+      overflow:hidden;
+      border:1px solid rgba(17,17,20,.10);
+      box-shadow: 0 16px 50px rgba(17,17,20,.08);
+      height: 340px;
+      background:#fff;
+    }
+    iframe{ width:100%; height:100%; border:0; }
+
+    /* Footer */
+    footer{
+      padding: 36px 0 60px;
+      color: rgba(17,17,20,.55);
+      font-size: 13px;
+    }
+    .footRow{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:14px;
+      border-top:1px solid var(--line);
+      padding-top: 18px;
+      flex-wrap:wrap;
+    }
+
+    /* Sticky booking button */
+    .stickyBook{
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 60;
+      box-shadow: 0 16px 55px rgba(184,137,42,.22);
+    }
+
+    /* Reveal motion */
+    .reveal{
+      opacity:0;
+      transform: translateY(16px);
+      transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1);
+      will-change: opacity, transform;
+    }
+    .reveal.in{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .heroGrid{ grid-template-columns:1fr; }
+      .bookBlock{ grid-template-columns:1fr; }
+      .grid3{ grid-template-columns:1fr; }
+      .brand{ position:static; transform:none; justify-content:center; margin: 0 auto; }
+      .topbar .inner{ justify-content:center; }
+      .mini{ display:none; }
+      .nav{ display:none; }
+      .brandname{ font-size:20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="inner">
+        <div class="mini">
+          <a class="btn ghost" href="#contact">Contact</a>
+        </div>
+
+        <div class="brand">
+          <div class="mark" aria-hidden="true"></div>
+          <div class="brandname">
+            Golden Swan
+            <span class="u" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Primary">
+          <a href="#services">Services</a>
+          <a href="#team">Team</a>
+          <a href="#book">Book</a>
+          <a href="#contact">Location</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="heroGrid">
+        <div class="panel heroMain reveal">
+          <div class="kicker"><span class="dot"></span> Luxury Thai massage • Perth</div>
+          <h1>Graceful relief.<br>Golden calm.</h1>
+          <p class="lead">
+            A refined Thai massage experience where tradition meets luxury. Book online with instant confirmation.
+          </p>
+
+          <div class="chips">
+            <span class="chip">Experienced therapists</span>
+            <span class="chip">Clean, relaxing space</span>
+            <span class="chip">Easy online booking</span>
+          </div>
+
+          <div class="ctaRow">
+            <!-- ✅ Replace with your Fresha booking link -->
+            <a class="btn primary" href="PASTE_YOUR_FRESHA_LINK_HERE" target="_blank" rel="noopener">Book now</a>
+            <a class="btn ghost" href="#services">View services</a>
+          </div>
+        </div>
+
+        <div class="panel heroSide reveal">
+          <div class="sideCard">
+            <h3>What to expect</h3>
+            <p>Quiet, premium atmosphere — focused on comfort, care, and results.</p>
+            <ul class="list">
+              <li>Instant booking confirmation</li>
+              <li>Choose therapist (or auto-assign)</li>
+              <li>Option to require deposit (optional)</li>
+            </ul>
+          </div>
+
+          <div class="sideCard">
+            <h3>From pricing</h3>
+            <p>Transparent pricing — show “From $X” on your services.</p>
+            <div class="meta">
+              <span>Luxury feel</span><span>Modern booking</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sectionHead reveal">
+        <div>
+          <h2>Services</h2>
+          <p class="sub">Replace these with your real service list + prices anytime.</p>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="card reveal">
+          <h3>Thai Relaxation Massage</h3>
+          <p>Slow, calming work to release tension and restore balance.</p>
+          <div class="meta"><span>From $XX</span><span>60 mins</span></div>
+        </div>
+
+        <div class="card reveal">
+          <h3>Deep Tissue</h3>
+          <p>Firm pressure for tight areas. Great for stress and sore muscles.</p>
+          <div class="meta"><span>From $XX</span><span>60 mins</span></div>
+        </div>
+
+        <div class="card reveal">
+          <h3>Neck • Shoulders • Back</h3>
+          <p>Targeted relief for desk posture and upper-body stiffness.</p>
+          <div class="meta"><span>From $XX</span><span>30 mins</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section id="team">
+    <div class="wrap">
+      <div class="sectionHead reveal">
+        <div>
+          <h2>Team</h2>
+          <p class="sub">You told me you have 3 workers — here’s a clean layout for them.</p>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="card reveal">
+          <h3>Therapist 1</h3>
+          <p>Specialty: relaxation • deep tissue • posture relief.</p>
+          <div class="meta"><span>Experienced</span><span>Bookable</span></div>
+        </div>
+        <div class="card reveal">
+          <h3>Therapist 2</h3>
+          <p>Specialty: firm pressure • athletic recovery • tension release.</p>
+          <div class="meta"><span>Professional</span><span>Bookable</span></div>
+        </div>
+        <div class="card reveal">
+          <h3>Therapist 3</h3>
+          <p>Specialty: gentle calm • stress relief • comfort focus.</p>
+          <div class="meta"><span>Trusted</span><span>Bookable</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="book">
+    <div class="wrap">
+      <div class="sectionHead reveal">
+        <div>
+          <h2>Book online</h2>
+          <p class="sub">Fresha works best as a secure booking page (button opens Fresha). No embed needed.</p>
+        </div>
+      </div>
+
+      <div class="panel bookBlock reveal">
+        <div class="bookLeft">
+          <h3 style="font-family:Playfair Display,serif;margin:0 0 10px;">Instant confirmation</h3>
+          <p style="margin:0;color:rgba(17,17,20,.70);line-height:1.7;">
+            Choose a time, select therapist (or auto-assign), and confirm. You can optionally enable deposits or full prepayment in Fresha.
+          </p>
+          <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="btn primary" href="PASTE_YOUR_FRESHA_LINK_HERE" target="_blank" rel="noopener">Open booking</a>
+            <a class="btn ghost" href="#contact">Find us</a>
+          </div>
+        </div>
+
+        <div class="bookRight">
+          <div class="note">
+            <strong>Tip:</strong> If you want customers to pay before arriving, enable <strong>Deposit</strong> or <strong>Full payment</strong> in Fresha → Services → Payment settings.
+          </div>
+          <div class="note">
+            <strong>Best practice:</strong> Keep “Pay in store” for launch, then add a small deposit to reduce no-shows.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section>
+    <div class="wrap">
+      <div class="sectionHead reveal">
+        <div>
+          <h2>Reviews</h2>
+          <p class="sub">Replace these with real reviews later (Google / Fresha). Keeping them short looks premium.</p>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="card reveal">
+          <h3>“So relaxing.”</h3>
+          <p>Clean, calm environment and amazing pressure. I left feeling brand new.</p>
+          <div class="meta"><span>★★★★★</span><span>Client</span></div>
+        </div>
+        <div class="card reveal">
+          <h3>“Highly recommend.”</h3>
+          <p>Great therapists and easy booking. Professional and peaceful.</p>
+          <div class="meta"><span>★★★★★</span><span>Client</span></div>
+        </div>
+        <div class="card reveal">
+          <h3>“Luxury vibe.”</h3>
+          <p>Beautiful experience. The quality feels premium from start to finish.</p>
+          <div class="meta"><span>★★★★★</span><span>Client</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="wrap">
+      <div class="sectionHead reveal">
+        <div>
+          <h2>FAQ</h2>
+          <p class="sub">Quick answers keep customers confident.</p>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="card reveal">
+          <h3>Can I pay before I come?</h3>
+          <p>Yes — if you enable deposits or full payment in Fresha. Otherwise you can pay in-store.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Do you accept walk-ins?</h3>
+          <p>Booking is recommended. You can check live availability via the “Book now” button.</p>
+        </div>
+        <div class="card reveal">
+          <h3>How do I change my booking?</h3>
+          <p>You’ll receive a confirmation with options to reschedule (based on your Fresha settings).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact + Map -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sectionHead reveal">
+        <div>
+          <h2>Location</h2>
+          <p class="sub">Add your address + phone. Then paste your Google Maps embed link below.</p>
+        </div>
+      </div>
+
+      <div class="panel reveal" style="padding:22px;">
+        <div class="grid3" style="grid-template-columns:1.2fr .8fr .8fr;">
+          <div class="card" style="box-shadow:none;">
+            <h3>Golden Swan Thai Massage</h3>
+            <p>Perth, WA</p>
+            <p style="margin-top:10px;color:rgba(17,17,20,.70);">
+              Phone: <strong>+61 XXX XXX XXX</strong><br>
+              Hours: <strong>Mon–Sun</strong> (edit this anytime)
+            </p>
+          </div>
+
+          <div class="card" style="box-shadow:none;">
+            <h3>Booking</h3>
+            <p>Secure online booking via Fresha.</p>
+            <div style="margin-top:12px;">
+              <a class="btn primary" href="PASTE_YOUR_FRESHA_LINK_HERE" target="_blank" rel="noopener">Book now</a>
+            </div>
+          </div>
+
+          <div class="card" style="box-shadow:none;">
+            <h3>Quick contact</h3>
+            <p>Add WhatsApp or SMS link later.</p>
+            <div style="margin-top:12px;">
+              <a class="btn ghost" href="tel:+61XXXXXXXXX">Call</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mapWrap" aria-label="Google Map">
+          <!-- ✅ Replace src with your Google Maps EMBED link -->
+          <iframe
+            src="https://www.google.com/maps?q=Perth%20WA&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen=""
+            title="Map">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footRow">
+        <div>© <span id="y"></span> Golden Swan Thai Massage</div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <span style="letter-spacing:.14em;text-transform:uppercase;font-size:12px;">Luxury • Calm • Care</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky booking button -->
+  <a class="btn primary stickyBook" href="PASTE_YOUR_FRESHA_LINK_HERE" target="_blank" rel="noopener">Book now</a>
+
+  <script>
+    // Year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el=>io.observe(el));
+  </script>
+</body>
+</html>
